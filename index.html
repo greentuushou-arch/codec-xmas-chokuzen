@@ -169,6 +169,17 @@ a{color:inherit}
 .jitem .btn{border-bottom-color:var(--rose)}
 @media (min-width:600px){.jill__en{font-size:60px}.jill__en span{font-size:24px}.jill__sale .off{font-size:130px}.jill__sale-w{font-size:76px}.jill__ttl{font-size:30px}}
 
+/* ジルのクーポン券 */
+.cpn{margin-top:30px;background:#fff;border:1px solid var(--rose);outline:1px solid var(--rose);outline-offset:-7px;padding:30px 20px 26px}
+.cpn__lb{font-size:16px;font-weight:500;color:var(--rose);letter-spacing:.06em}
+.cpn__val{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;color:var(--red)}
+.cpn__val .off{font-size:72px}
+.cpn__w{font-size:30px;font-weight:700;letter-spacing:.06em}
+.cpn__btn{display:block;max-width:360px;margin:18px auto 0;padding:16px;background:var(--rose);color:#fff;text-decoration:none;font-size:19px;font-weight:700;letter-spacing:.08em;transition:opacity .2s}
+.cpn__btn:hover{opacity:.85}
+.cpn__note{margin-top:10px;font-size:14px}
+.jitem__cpn{display:inline-block;margin-top:18px;font-size:16px;font-weight:700;color:var(--rose);text-underline-offset:5px}
+
 /* ---------- ヘッダー(ロゴ→ショップトップ) ---------- */
 .head{background:var(--ink);text-align:center;padding:18px 20px 16px;border-bottom:1px solid rgba(177,132,82,.45)}
 .head a{display:inline-block;transition:opacity .2s}
@@ -314,13 +325,19 @@ a{color:inherit}
       <img src="img/jill-hero.jpg" alt="ジルスチュアート ディープモイスト ボディミルク">
       <div class="jill__shade"></div>
       <p class="jill__en"><span>Christmas Gift</span>JILL STUART</p>
-      <p class="jill__sale"><span class="off"><b>20</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span><span class="jill__sale-w">SALE</span></p>
+      <p class="jill__sale"><span class="off"><b>20</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span><span class="jill__sale-w">COUPON</span></p>
     </div>
     <div class="jill__head rv">
       <p class="jill__pre">クリスマスプレゼントにおすすめ</p>
       <h2 class="jill__ttl">ジルスチュアート<span class="nw">限定セール!!!</span></h2>
-      <p class="jill__period"><span>楽天スーパーSALE限定</span>12/9(水)18:00〜12/11(金)1:59</p>
+      <p class="jill__period"><span>楽天スーパーSALE限定クーポン</span>12/9(水)18:00〜12/11(金)1:59</p>
       <p class="jill__lead">甘いラテの香りのリップバームとハンドクリーム、ミルクティーの香りのボディミルク。ハートのバームや宝石のようなキャップは、開けた瞬間に笑顔になるかわいさです。</p>
+      <div class="cpn">
+        <p class="cpn__lb">ジルスチュアートの対象商品に使える</p>
+        <p class="cpn__val"><span class="off"><b>20</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span><span class="cpn__w">クーポン</span></p>
+        <a class="cpn__btn" id="cpnBtn" href="#">クーポンを獲得する</a>
+        <p class="cpn__note">クーポンを獲得してからご購入ください</p>
+      </div>
     </div>
     <div id="jillItems"></div>
   </section>
@@ -371,8 +388,9 @@ var SHOP_LINK = '<a class="rail__shop" href="https://www.rakuten.co.jp/patie/">'
   '<span>ショップトップへ</span></a>';
 var SLIDE_MS = 6500;
 
-/* ジルスチュアート(楽天スーパーSALE限定20%OFF)。ref=通常価格 */
+/* ジルスチュアート(楽天スーパーSALE限定 20%OFFクーポン)。ref=通常価格 */
 var JILL_OFF = 20;
+var JILL_COUPON = 'https://coupon.rakuten.co.jp/getCoupon?getkey=UU9RRi1YNElWLUtJNEgtREtURQ--&rt=';
 var JILL = [
   { id: 'jill-065', name: 'リップバーム', sub: 'ラテフレーバー',
     pics: ['img/jill-lip-a.jpg', 'img/jill-lip-b.jpg', 'img/jill-lip-c.jpg'],
@@ -407,12 +425,13 @@ function jillHtml(it){
     }).join('') + '</div>' +
     '<p class="jitem__desc">' + esc(it.desc) + '</p>' +
     '<dl class="spec">' + it.spec.map(function(r){ return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
-    '<div class="price"><p class="price__lb">楽天スーパーSALE限定価格</p>' +
+    '<div class="price"><p class="price__lb">20%OFFクーポン利用で</p>' +
     '<p class="price__ref">通常価格 <s>' + yen(it.ref) + '円</s></p>' +
     '<div class="price__row">' + offHtml(JILL_OFF) +
     '<p class="price__num">' + yen(price) + '<small>円</small></p></div>' +
-    '<p class="price__note">税込</p></div>' +
-    '<a class="btn" href="' + url + '">商品を見る<span>12/11(金)1:59まで</span></a>' +
+    '<p class="price__note">税込・クーポン利用時</p></div>' +
+    '<a class="jitem__cpn" href="' + JILL_COUPON + '">先にクーポンを獲得する</a>' +
+    '<a class="btn" href="' + url + '">商品を見る<span>クーポンは12/11(金)1:59まで</span></a>' +
   '</article>';
 }
 
@@ -446,8 +465,9 @@ function railHtml(it){
 function renderItems(){
   document.getElementById('items').innerHTML = ITEMS.map(itemHtml).join('');
   document.getElementById('railItems').innerHTML = SHOP_LINK + '<p class="rail__lb">とっておきの3種</p>' + ITEMS.map(railHtml).join('') +
-    '<a class="rail__jill" href="#jill"><span>ジルスチュアート<br>限定セール 20%OFF</span></a>';
+    '<a class="rail__jill" href="#jill"><span>ジルスチュアート<br>20%OFFクーポン</span></a>';
   document.getElementById('jillItems').innerHTML = JILL.map(jillHtml).join('');
+  document.getElementById('cpnBtn').href = JILL_COUPON;
 }
 
 /* FV：3種の写真をゆっくり切り替え、下のケーキ名と連動 */
